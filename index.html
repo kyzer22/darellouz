@@ -3,206 +3,159 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Darellouz — Bakery &amp; Patisserie</title>
-<meta name="description" content="Darellouz is a small neighbourhood bakery. Naturally leavened bread, laminated pastries and seasonal tarts, baked fresh every morning." />
+<title>Darellouz — Opening soon</title>
+<meta name="description" content="Darellouz, a small bakery and patisserie in Paris. Opening soon." />
+<meta name="robots" content="noindex" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #faf4ea;
+    --ink: #2a1f19;
+    --muted: #6b5a4e;
+    --crust: #c1663a;
+    --crust-dark: #9c4e2a;
+    --line: rgba(42, 31, 25, 0.14);
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(36px, 6vw, 72px) 28px;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    margin: 0 0 clamp(28px, 5vw, 52px);
+  }
+  .logo-dot { color: var(--crust); }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--crust-dark);
+    font-weight: 500;
+    margin: 0 0 18px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 1.03;
+    margin: 0;
+  }
+  h1 em { font-style: italic; color: var(--crust); }
+  .lede {
+    font-size: 1.04rem;
+    color: var(--muted);
+    max-width: 34ch;
+    margin: 26px 0 0;
+  }
+  .rule {
+    margin: clamp(32px, 5vw, 48px) 0 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 34px;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  figure {
+    margin: 0;
+    position: relative;
+    border-radius: 260px 260px 6px 6px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(165deg, #f6e7d4 0%, #eed6ba 55%, #e6c9a7 100%);
+  }
+  figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  figure::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 38%;
+    background: linear-gradient(to top, rgba(28, 18, 12, 0.55), rgba(28, 18, 12, 0));
+  }
+  .caption {
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 2;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 250, 242, 0.95);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+  }
+  footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px 34px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .page { grid-template-columns: 1fr; text-align: left; padding-top: 34px; }
+    figure { aspect-ratio: 4 / 3; border-radius: 160px 160px 6px 6px; order: -1; }
+    .logo { margin-bottom: 26px; }
+  }
+</style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="logo" href="#top">Darellouz<span class="logo-dot">.</span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#bake">The bake</a>
-      <a href="#story">Our story</a>
-      <a href="#visit">Visit</a>
-    </nav>
-    <a class="btn btn-small" href="#visit">Come by</a>
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<main id="top">
-
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">Bakery &amp; patisserie · since 2019</p>
-        <h1>Baked before<br />the sun<br /><em>comes up.</em></h1>
-        <p class="lede">
-          Naturally leavened bread, hand-laminated pastry and seasonal tarts —
-          mixed slowly, proofed overnight, and pulled from the oven while the
-          street is still quiet.
-        </p>
-        <div class="hero-actions">
-          <a class="btn" href="#bake">See the daily bake</a>
-          <a class="link-arrow" href="#visit">Find us</a>
-        </div>
-        <dl class="hero-meta">
-          <div><dt>Open</dt><dd>Tue – Sun, 7:00</dd></div>
-          <div><dt>Counter</dt><dd>Until we sell out</dd></div>
-        </dl>
-      </div>
-
-      <figure class="hero-figure">
-        <div class="art-panel art-wheat">
-          <img class="art-photo" src="assets/hero.jpg" alt="A large fruit tart ringed with kiwi and strawberries, filled with banana and blackberries, made this morning at Darellouz" />
-          <svg viewBox="0 0 220 280" role="img" aria-label="Illustration of a wheat stalk">
-            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M110 268C110 210 106 120 100 40" />
-              <path d="M100 60c-16-4-26-16-28-32 16 2 26 14 28 32z" />
-              <path d="M102 92c-16-4-26-16-28-32 16 2 26 14 28 32z" />
-              <path d="M103 124c-16-4-26-16-28-32 16 2 26 14 28 32z" />
-              <path d="M104 156c-16-4-26-16-28-32 16 2 26 14 28 32z" />
-              <path d="M100 60c16-4 26-16 28-32-16 2-26 14-28 32z" />
-              <path d="M102 92c16-4 26-16 28-32-16 2-26 14-28 32z" />
-              <path d="M103 124c16-4 26-16 28-32-16 2-26 14-28 32z" />
-              <path d="M104 156c16-4 26-16 28-32-16 2-26 14-28 32z" />
-              <path d="M101 40c0-14 6-24 16-30-2 14-6 24-16 30z" />
-            </g>
-          </svg>
-          <span class="art-label">Fruit tart, this morning</span>
-        </div>
-      </figure>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Sourdough</span><span>·</span><span>Butter croissants</span><span>·</span>
-      <span>Pain au chocolat</span><span>·</span><span>Seasonal tarts</span><span>·</span>
-      <span>Canelés</span><span>·</span><span>Filter coffee</span><span>·</span>
-      <span>Sourdough</span><span>·</span><span>Butter croissants</span><span>·</span>
-      <span>Pain au chocolat</span><span>·</span><span>Seasonal tarts</span><span>·</span>
-      <span>Canelés</span><span>·</span><span>Filter coffee</span><span>·</span>
+<main class="page">
+  <div>
+    <p class="logo">Darellouz<span class="logo-dot">.</span></p>
+    <p class="eyebrow">Bakery &amp; patisserie</p>
+    <h1>Opening<br /><em>soon.</em></h1>
+    <p class="lede">
+      We are putting the finishing touches to the bakery. Slow bread, hand-laminated
+      pastry and seasonal tarts are on their way.
+    </p>
+    <div class="rule">
+      <span>Paris</span>
+      <span>Fresh every morning</span>
     </div>
   </div>
 
-  <section class="section" id="bake">
-    <div class="wrap bake-inner">
-      <figure class="bake-figure">
-        <div class="art-panel art-loaf">
-          <img class="art-photo" src="assets/bake.jpg" alt="A tray of pink heart-shaped pastries, almond-topped cakes and coconut-coated sweets from this morning's bake" />
-          <svg viewBox="0 0 240 220" role="img" aria-label="Illustration of a round sourdough loaf">
-            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-              <path d="M34 172c0-58 38-96 86-96s86 38 86 96" />
-              <path d="M34 172h172" />
-              <path d="M78 118c8 14 10 26 8 40" stroke-linecap="round" />
-              <path d="M108 100c9 16 11 32 9 58" stroke-linecap="round" />
-              <path d="M140 112c-7 16-9 30-8 46" stroke-linecap="round" />
-            </g>
-          </svg>
-          <span class="art-label">Petits fours, this morning</span>
-        </div>
-      </figure>
-
-      <div class="bake-copy">
-        <p class="eyebrow">The daily bake</p>
-        <h2>Six things,<br />done properly.</h2>
-        <p class="body">
-          Our menu stays short on purpose. Every loaf is built on a 24-hour
-          levain, every croissant is folded by hand, and nothing is baked the
-          day before it is sold.
-        </p>
-        <ul class="price-list">
-          <li><span>Country sourdough</span><span class="dots"></span><span>6.50</span></li>
-          <li><span>Butter croissant</span><span class="dots"></span><span>3.80</span></li>
-          <li><span>Pain au chocolat</span><span class="dots"></span><span>4.20</span></li>
-          <li><span>Almond croissant</span><span class="dots"></span><span>4.60</span></li>
-          <li><span>Pistachio tart</span><span class="dots"></span><span>5.20</span></li>
-          <li><span>Canelé</span><span class="dots"></span><span>3.40</span></li>
-        </ul>
-        <p class="note">Prices in euro. Whole loaves are best reserved before 10am.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-tint" id="story">
-    <div class="wrap">
-      <div class="story-head">
-        <p class="eyebrow">Our story</p>
-        <h2>A small bakery that opens early and closes when the shelves are empty.</h2>
-      </div>
-      <div class="story-grid">
-        <article class="card">
-          <span class="card-num">01</span>
-          <h3>Slow fermentation</h3>
-          <p>Doughs rest between 18 and 24 hours. It costs us time and gives the bread its open crumb and long, nutty finish.</p>
-        </article>
-        <article class="card">
-          <span class="card-num">02</span>
-          <h3>Three ingredients</h3>
-          <p>Stone-milled flour, water, salt. The levain does the rest — no improvers, no shortcuts, no additives.</p>
-        </article>
-        <article class="card">
-          <span class="card-num">03</span>
-          <h3>Made to be eaten today</h3>
-          <p>We bake in small batches through the morning so what you take home is hours old, not days.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="visit">
-    <div class="wrap visit-inner">
-      <div class="visit-copy">
-        <p class="eyebrow">Visit</p>
-        <h2>Come early.<br />Stay for coffee.</h2>
-        <div class="visit-grid">
-          <div>
-            <h3>Where</h3>
-            <p>14 Rue Darellouz<br />Quartier Saint-Paul<br />75004 Paris</p>
-          </div>
-          <div>
-            <h3>Hours</h3>
-            <p>Tuesday – Friday · 7:00 – 14:00<br />Saturday · 7:30 – 15:00<br />Sunday · 8:00 – 13:00<br />Monday · closed</p>
-          </div>
-          <div>
-            <h3>Say hello</h3>
-            <p><a href="mailto:hello@darellouz.example">hello@darellouz.example</a><br />
-            <a href="tel:+33100000000">+33 1 00 00 00 00</a></p>
-          </div>
-          <div>
-            <h3>Follow</h3>
-            <p><a href="#top">Instagram</a><br /><a href="#top">Journal</a></p>
-          </div>
-        </div>
-      </div>
-
-      <figure class="visit-figure">
-        <div class="art-panel art-coffee">
-          <img class="art-photo" src="assets/counter.jpg" alt="Walnut-topped pastries and almond cakes with candied cherry, laid out on the marble counter" />
-          <svg viewBox="0 0 220 200" role="img" aria-label="Illustration of a coffee cup and saucer">
-            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M62 92h86v18c0 22-19 38-43 38s-43-16-43-38V92z" />
-              <path d="M148 98h12c9 0 15 7 15 16s-6 16-15 16h-12" />
-              <ellipse cx="105" cy="162" rx="66" ry="9" />
-              <path d="M86 70c-6-8 6-12 0-22" />
-              <path d="M108 66c-6-8 6-12 0-22" />
-              <path d="M130 70c-6-8 6-12 0-22" />
-            </g>
-          </svg>
-          <span class="art-label">Fresh from the counter</span>
-        </div>
-      </figure>
-    </div>
-  </section>
-
+  <figure>
+    <img src="assets/hero.jpg" alt="A fruit tart ringed with kiwi and strawberries, filled with banana and blackberries, baked at Darellouz" />
+    <span class="caption">From our first bake</span>
+  </figure>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <p class="footer-logo">Darellouz<span class="logo-dot">.</span></p>
-    <p class="footer-note">Baked by hand, every morning, in Paris.</p>
-    <p class="footer-copy">© <span id="year">2026</span> Darellouz</p>
-  </div>
-</footer>
+<footer>© <span id="year">2026</span> Darellouz</footer>
 
-<script src="assets/app.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
