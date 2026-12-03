@@ -15,13 +15,14 @@ The drawn illustrations stay as a fallback: drop the real photos into
 
 ## Photos
 
-Save these two files into `assets/`, keeping the exact names. Until a file is
+Save these three files into `assets/`, keeping the exact names. Until a file is
 there, its panel keeps the drawn illustration, so nothing ever looks broken.
 
 | File | Where it appears | Shoot it as |
 | --- | --- | --- |
-| `assets/hero.jpg` | Large panel at the top, next to the headline — and again in the "Visit" section | Tall/portrait crop, ~1000 × 1250 px |
-| `assets/millefeuille.jpg` | Panel beside "The daily bake" | Tall/portrait crop, ~1000 × 1250 px |
+| `assets/hero.jpg` | Large panel at the top, next to the headline | Tall/portrait crop, ~1000 × 1250 px |
+| `assets/bake.jpg` | Panel beside "The daily bake" | Tall/portrait crop, ~1000 × 1250 px |
+| `assets/counter.jpg` | Panel in the "Visit" section | Square crop, ~1000 × 1000 px |
 
 JPG, sRGB, under ~800 KB each is plenty. They are cropped to fill the panel
 (`object-fit: cover`), so keep the interesting part near the centre. Send more
@@ -51,4 +52,4 @@ point it at this folder and use `/` as the publish directory.
 - Copy: all text lives in `index.html`.
 - Colours and type: the `:root` block at the top of `assets/styles.css`.
 - Prices: the `.price-list` in `index.html`.
-- Photos: `assets/hero.jpg`, `assets/millefeuille.jpg`.
+- Photos: `assets/hero.jpg`, `assets/bake.jpg`, `assets/counter.jpg`.
