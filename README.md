@@ -1,10 +1,9 @@
 # Darellouz — Bakery &amp; Patisserie
 
 A single-page landing site for a small neighbourhood bakery. Plain static
-HTML, CSS and a little JavaScript — no build step, no framework, no images to
-load (the artwork is inline SVG, so the page is fully self-contained).
-Three photo slots are wired up — drop the real shots into `assets/` with the
-names below and they replace the illustrations automatically.
+HTML, CSS and a little JavaScript — no build step, no framework.
+The drawn illustrations stay as a fallback: drop the real photos into
+`assets/` with the names below and they take over their panels automatically.
 
 ## Files
 
@@ -16,17 +15,17 @@ names below and they replace the illustrations automatically.
 
 ## Photos
 
-Save these files into `assets/`, keeping the exact names. Until a file is
+Save these two files into `assets/`, keeping the exact names. Until a file is
 there, its panel keeps the drawn illustration, so nothing ever looks broken.
 
 | File | Where it appears | Shoot it as |
 | --- | --- | --- |
-| `assets/hero.jpg` | Large panel at the top, next to the headline | Tall/portrait crop, shopfront or counter, ~1200 × 1500 px |
-| `assets/sourdough.jpg` | Panel beside "The daily bake" | Square-ish close-up of a loaf, ~1200 × 1500 px |
-| `assets/pastries.jpg` | Panel in the "Visit" section | Square, pastries or coffee on the counter, ~1200 × 1200 px |
+| `assets/hero.jpg` | Large panel at the top, next to the headline — and again in the "Visit" section | Tall/portrait crop, ~1000 × 1250 px |
+| `assets/millefeuille.jpg` | Panel beside "The daily bake" | Tall/portrait crop, ~1000 × 1250 px |
 
 JPG, sRGB, under ~800 KB each is plenty. They are cropped to fill the panel
-(`object-fit: cover`), so keep the interesting part near the centre.
+(`object-fit: cover`), so keep the interesting part near the centre. Send more
+photos later and the extra panels can get their own.
 
 ## Running it locally
 
@@ -52,4 +51,4 @@ point it at this folder and use `/` as the publish directory.
 - Copy: all text lives in `index.html`.
 - Colours and type: the `:root` block at the top of `assets/styles.css`.
 - Prices: the `.price-list` in `index.html`.
-- Photos: `assets/hero.jpg`, `assets/sourdough.jpg`, `assets/pastries.jpg`.
+- Photos: `assets/hero.jpg`, `assets/millefeuille.jpg`.
