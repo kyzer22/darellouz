@@ -3,159 +3,120 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Darellouz — Opening soon</title>
-<meta name="description" content="Darellouz, a small patisserie in Paris. Tarts, pastries and sweets, opening soon." />
-<meta name="robots" content="noindex" />
+<title>Darellouz — Tarts, pastries &amp; sweets</title>
+<meta name="description" content="Darellouz is a small patisserie in Paris. Tarts, pastries and small sweets, made by hand in small batches each morning." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --cream: #faf4ea;
-    --ink: #2a1f19;
-    --muted: #6b5a4e;
-    --crust: #c1663a;
-    --crust-dark: #9c4e2a;
-    --line: rgba(42, 31, 25, 0.14);
-    --serif: "Fraunces", Georgia, "Times New Roman", serif;
-    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--cream);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-weight: 300;
-    font-size: 17px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-  .page {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: center;
-    gap: clamp(32px, 5vw, 72px);
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: clamp(36px, 6vw, 72px) 28px;
-  }
-  .logo {
-    font-family: var(--serif);
-    font-size: 1.5rem;
-    letter-spacing: -0.02em;
-    margin: 0 0 clamp(28px, 5vw, 52px);
-  }
-  .logo-dot { color: var(--crust); }
-  .eyebrow {
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--crust-dark);
-    font-weight: 500;
-    margin: 0 0 18px;
-  }
-  h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    font-size: clamp(2.6rem, 6vw, 4.6rem);
-    line-height: 1.03;
-    margin: 0;
-  }
-  h1 em { font-style: italic; color: var(--crust); }
-  .lede {
-    font-size: 1.04rem;
-    color: var(--muted);
-    max-width: 34ch;
-    margin: 26px 0 0;
-  }
-  .rule {
-    margin: clamp(32px, 5vw, 48px) 0 0;
-    padding-top: 22px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 34px;
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  figure {
-    margin: 0;
-    position: relative;
-    border-radius: 260px 260px 6px 6px;
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
-    background: linear-gradient(165deg, #f6e7d4 0%, #eed6ba 55%, #e6c9a7 100%);
-  }
-  figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  figure::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 38%;
-    background: linear-gradient(to top, rgba(28, 18, 12, 0.55), rgba(28, 18, 12, 0));
-  }
-  .caption {
-    position: absolute;
-    bottom: 22px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    z-index: 2;
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(255, 250, 242, 0.95);
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
-  }
-  footer {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 28px 34px;
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  @media (max-width: 860px) {
-    .page { grid-template-columns: 1fr; text-align: left; padding-top: 34px; }
-    figure { aspect-ratio: 4 / 3; border-radius: 160px 160px 6px 6px; order: -1; }
-    .logo { margin-bottom: 26px; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
 
-<main class="page">
-  <div>
-    <p class="logo">Darellouz<span class="logo-dot">.</span></p>
-    <p class="eyebrow">Patisserie &middot; tarts &amp; sweets</p>
-    <h1>Opening<br /><em>soon.</em></h1>
-    <p class="lede">
-      We are putting the finishing touches to the patisserie. Tarts, pastries and
-      sweets, made by hand in small batches and finished fresh each morning.
-    </p>
-    <div class="rule">
-      <span>Paris</span>
-      <span>Tarts &middot; pastries &middot; sweets</span>
-    </div>
+<header class="top">
+  <div class="shell top-inner">
+    <a class="mark" href="#top">Darellouz<span>.</span></a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#tarts">Tarts</a>
+      <a href="#pastries">Pastries</a>
+      <a href="#sweets">Sweets</a>
+      <a href="#story">Our story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
   </div>
+</header>
 
-  <figure>
-    <img src="assets/hero.jpg" alt="A fruit tart ringed with kiwi and strawberries, filled with banana and blackberries, made at Darellouz" />
-    <span class="caption">A tart from our counter</span>
-  </figure>
+<main id="top">
+
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-text">
+        <p class="kicker">Patisserie · Paris</p>
+        <h1>Tarts, pastries<br />and small<br /><em>sweets.</em></h1>
+        <p class="intro">
+          A short counter and a small kitchen. Fruit tarts, hand-laminated pastry and
+          petits fours, made by hand the same morning they are sold.
+        </p>
+        <p class="status"><span class="dot"></span>Opening soon</p>
+      </div>
+      <figure class="hero-shot">
+        <img src="assets/hero.jpg" alt="A fruit tart ringed with kiwi and strawberries, filled with banana and blackberries, made at Darellouz" />
+        <figcaption>Fruit tart — kiwi, strawberry, blackberry</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="families" aria-labelledby="families-title">
+    <div class="shell">
+      <h2 class="section-title" id="families-title">Three things, done properly.</h2>
+      <div class="family-grid">
+        <article class="family" id="tarts">
+          <span class="num">01</span>
+          <h3>Tarts</h3>
+          <p>Thin, buttery shells filled the same day: seasonal fruit on crème pâtissière, dark chocolate ganache, lemon and citrus.</p>
+        </article>
+        <article class="family" id="pastries">
+          <span class="num">02</span>
+          <h3>Pastries</h3>
+          <p>Hand-laminated dough and choux, folded and piped in small batches through the morning — plain, filled, finished with nuts or candied fruit.</p>
+        </article>
+        <article class="family" id="sweets">
+          <span class="num">03</span>
+          <h3>Sweets</h3>
+          <p>Petits fours, almond bites and small cakes for coffee, for a gift, or for the box you take to someone else's table.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="From the kitchen">
+    <div class="shell band-grid">
+      <figure>
+        <img src="assets/bake.jpg" alt="Heart-shaped pastries, almond-topped cakes and coconut-coated sweets from the morning bake" />
+        <figcaption>Petits fours, this morning</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/counter.jpg" alt="Walnut-topped pastries and almond cakes with candied cherry on the marble counter" />
+        <figcaption>Fresh from the counter</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="shell story-grid">
+      <div>
+        <p class="kicker">Our story</p>
+        <h2>Made to be eaten the day it is made.</h2>
+      </div>
+      <div class="story-copy">
+        <p>Darellouz is a small patisserie with a deliberately short list. Tarts, pastries and sweets — three things we would rather do well than a hundred done quickly.</p>
+        <p>Everything is built in small batches through the morning, so what you take home is hours old rather than days. Nothing is made the day before it is sold.</p>
+        <p>When the doors open, the counter will follow the seasons and stop when it is empty.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="shell">
+      <p class="kicker">Visit</p>
+      <h2>Opening soon,<br />in Paris.</h2>
+      <p>The address, the opening hours and how to order a whole tart will be posted here first.</p>
+      <p class="fine">Keep this page bookmarked — or come back and see what is on the counter.</p>
+    </div>
+  </section>
+
 </main>
 
-<footer>© <span id="year">2026</span> Darellouz</footer>
+<footer class="foot">
+  <div class="shell foot-inner">
+    <p class="mark">Darellouz<span>.</span></p>
+    <p class="foot-note">Tarts, pastries and sweets, made by hand in Paris.</p>
+    <p class="foot-year">© <span id="year">2026</span></p>
+  </div>
+</footer>
 
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
+<script src="assets/app.js"></script>
 </body>
 </html>
