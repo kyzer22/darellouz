@@ -219,10 +219,51 @@ figcaption {
 /* ---------- visit ---------- */
 
 .visit { padding: clamp(62px, 9vw, 128px) 0; }
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
 .visit .kicker { margin-bottom: 26px; }
-.visit h2 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.02; }
+.visit h2 { font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.02; }
 .visit p { margin: 26px 0 0; max-width: 44ch; color: var(--muted); }
 .visit .fine { margin-top: 14px; font-size: 0.85rem; opacity: 0.9; }
+
+.contact {
+  margin-top: 38px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.contact .kicker { margin-bottom: 14px; }
+.contact .fine { max-width: 42ch; }
+
+.mail {
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: clamp(1.02rem, 1.8vw, 1.35rem);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+.mail:hover { color: var(--accent); }
+
+.map { margin: 0; }
+.map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 36vw, 440px);
+  border: 0;
+  border-radius: 2px;
+  background: #ece4d8;
+}
+.map figcaption { line-height: 1.7; }
+.map figcaption a { color: var(--accent); border-bottom: 1px solid rgba(178, 80, 42, 0.35); }
 
 /* ---------- footer ---------- */
 
@@ -253,6 +294,7 @@ figcaption {
   .gallery-grid .wide img { aspect-ratio: 3 / 2; }
   .gallery-grid figure:not(.wide) img { aspect-ratio: 4 / 5; }
   .story-grid { grid-template-columns: 1fr; }
+  .visit-grid { grid-template-columns: 1fr; }
   .foot-year { margin-left: 0; }
 }
 
