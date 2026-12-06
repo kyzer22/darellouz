@@ -253,6 +253,15 @@ figcaption {
 }
 .mail:hover { color: var(--accent); }
 
+.social { margin-top: 18px; font-size: 0.85rem; letter-spacing: 0.04em; }
+.social a {
+  color: var(--accent);
+  border-bottom: 1px solid rgba(178, 80, 42, 0.35);
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease;
+}
+.social a:hover { border-color: var(--accent); }
+
 .map { margin: 0; }
 .map iframe {
   display: block;
@@ -281,6 +290,8 @@ figcaption {
 }
 .foot .mark { font-size: 1.2rem; text-transform: none; letter-spacing: -0.02em; color: var(--ink); }
 .foot-note { margin: 0; }
+.foot-link { color: var(--ink); border-bottom: 1px solid var(--hair); transition: color 0.2s ease, border-color 0.2s ease; }
+.foot-link:hover { color: var(--accent); border-color: var(--accent); }
 .foot-year { margin: 0 0 0 auto; }
 
 /* ---------- responsive ---------- */
