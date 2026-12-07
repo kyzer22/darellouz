@@ -147,7 +147,7 @@ figcaption {
 .status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
 .hero-shot { margin: 0; }
-.hero-shot img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; }
+.hero-shot img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: clamp(30px, 4vw, 58px); }
 
 /* ---------- families ---------- */
 
@@ -181,7 +181,7 @@ figcaption {
   align-items: start;
 }
 .gallery-grid figure { margin: 0; }
-.gallery-grid img { width: 100%; object-fit: cover; border-radius: 20px; }
+.gallery-grid img { width: 100%; object-fit: cover; border-radius: clamp(28px, 3.4vw, 48px); }
 .gallery-grid .wide { grid-column: 1 / -1; }
 .gallery-grid .wide img { aspect-ratio: 3 / 2; }
 .gallery-grid figure:not(.wide) img { aspect-ratio: 4 / 5; }
@@ -268,7 +268,7 @@ figcaption {
   width: 100%;
   height: clamp(300px, 36vw, 440px);
   border: 0;
-  border-radius: 20px;
+  border-radius: clamp(28px, 3.4vw, 48px);
   background: #ece4d8;
 }
 .map figcaption { line-height: 1.7; }
