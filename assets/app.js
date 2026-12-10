@@ -1,6 +1,11 @@
 // Small bits of interaction for the Darellouz site.
 
 (function () {
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- mobile menu ---- */
+
   var toggle = document.querySelector('.burger');
   var menu = document.getElementById('menu');
 
@@ -19,6 +24,142 @@
     });
   }
 
+  /* ---- footer year ---- */
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ---- header shadow when the page moves ---- */
+
+  var top = document.querySelector('.top');
+  if (top) {
+    var onScroll = function () {
+      top.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ---- photos fade in as they come into view ---- */
+
+  var revealables = document.querySelectorAll(
+    '.gallery-head, .shot, .family, .story-grid > *, .visit-text, .map'
+  );
+
+  if (revealables.length && 'IntersectionObserver' in window && !reduceMotion) {
+    root.classList.add('js-reveal');
+
+    var reveal = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            reveal.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+
+    Array.prototype.forEach.call(revealables, function (el, i) {
+      el.classList.add('reveal');
+      el.style.transitionDelay = (i % 3) * 70 + 'ms';
+      reveal.observe(el);
+    });
+  }
+
+  /* ---- hover name on each photo, and a larger look on click ---- */
+
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.gallery-grid .shot'));
+  if (!shots.length) return;
+
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Photo');
+  box.hidden = true;
+  box.innerHTML =
+    '<button type="button" class="lightbox-btn lightbox-close">Close</button>' +
+    '<button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photo">&#8592;</button>' +
+    '<button type="button" class="lightbox-btn lightbox-next" aria-label="Next photo">&#8594;</button>' +
+    '<figure class="lightbox-frame">' +
+    '<img alt="" />' +
+    '<figcaption><span></span><em></em></figcaption>' +
+    '</figure>';
+  document.body.appendChild(box);
+
+  var boxImg = box.querySelector('img');
+  var boxName = box.querySelector('figcaption span');
+  var boxNote = box.querySelector('figcaption em');
+  var closeBtn = box.querySelector('.lightbox-close');
+  var prevBtn = box.querySelector('.lightbox-prev');
+  var nextBtn = box.querySelector('.lightbox-next');
+  var current = 0;
+  var lastFocus = null;
+
+  function show(index) {
+    current = (index + shots.length) % shots.length;
+    var figure = shots[current];
+    var img = figure.querySelector('img');
+    var name = figure.querySelector('figcaption span');
+    var note = figure.querySelector('figcaption em');
+
+    boxImg.src = img.getAttribute('src');
+    boxImg.alt = img.getAttribute('alt') || '';
+    boxName.textContent = name ? name.textContent : '';
+    boxNote.textContent = note ? note.textContent : '';
+
+    if (box.hidden) {
+      lastFocus = document.activeElement;
+      box.hidden = false;
+      document.body.classList.add('has-lightbox');
+      window.requestAnimationFrame(function () {
+        box.classList.add('is-open');
+      });
+      closeBtn.focus();
+    }
+  }
+
+  function hide() {
+    box.classList.remove('is-open');
+    document.body.classList.remove('has-lightbox');
+    var finish = function () {
+      box.hidden = true;
+      box.removeEventListener('transitionend', finish);
+    };
+    if (reduceMotion) finish();
+    else box.addEventListener('transitionend', finish);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  shots.forEach(function (figure, index) {
+    figure.addEventListener('click', function () {
+      show(index);
+    });
+    figure.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        show(index);
+      }
+    });
+  });
+
+  closeBtn.addEventListener('click', hide);
+  prevBtn.addEventListener('click', function () {
+    show(current - 1);
+  });
+  nextBtn.addEventListener('click', function () {
+    show(current + 1);
+  });
+  box.addEventListener('click', function (event) {
+    if (event.target === box) hide();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (box.hidden) return;
+    if (event.key === 'Escape') hide();
+    if (event.key === 'ArrowLeft') show(current - 1);
+    if (event.key === 'ArrowRight') show(current + 1);
+  });
 })();
