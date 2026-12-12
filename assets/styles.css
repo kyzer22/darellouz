@@ -12,6 +12,23 @@
   --shell: 1220px;
 }
 
+/* Skip to content link for accessibility */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  background: var(--accent);
+  color: var(--paper);
+  padding: 10px 20px;
+  z-index: 200;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+}
+.skip-link:focus {
+  top: 0;
+}
+
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -351,6 +368,7 @@ figcaption {
   padding: clamp(18px, 3vw, 44px);
   background: rgba(18, 12, 8, 0.95);
   opacity: 0;
+  will-change: opacity;
   transition: opacity 0.3s ease;
 }
 .lightbox[hidden] { display: none; }

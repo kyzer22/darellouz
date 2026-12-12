@@ -5,12 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Darellouz — Tarts, pastries &amp; sweets</title>
 <meta name="description" content="Darellouz is a small patisserie in Grove City, Ohio. Tarts, pastries and small sweets, made by hand in small batches each morning." />
+
+<!-- Preload hero image for faster LCP -->
+<link rel="preload" as="image" href="assets/hero.jpg" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:title" content="Darellouz — Tarts, pastries &amp; sweets" />
+<meta property="og:description" content="A small patisserie in Grove City, Ohio. Tarts, pastries and small sweets, made by hand in small batches each morning." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://darellouz.com" />
+<meta property="og:image" content="https://darellouz.com/assets/hero.jpg" />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Darellouz — Tarts, pastries &amp; sweets" />
+<meta name="twitter:description" content="A small patisserie in Grove City, Ohio. Tarts, pastries and small sweets, made by hand in small batches each morning." />
+<meta name="twitter:image" content="https://darellouz.com/assets/hero.jpg" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/styles.css" />
+
+<!-- JSON-LD Structured Data for Bakery -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Darellouz",
+  "description": "Tarts, pastries and sweets, made by hand in small batches each morning.",
+  "url": "https://darellouz.com",
+  "email": "darellouz.patisserie@gmail.com",
+  "openingHours": "Mo-Sa 07:00-14:00",
+  "priceRange": "$$",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 39.89696,
+    "longitude": -83.12101
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Grove City",
+    "addressRegion": "Ohio",
+    "addressCountry": "US"
+  }
+}
+</script>
 </head>
 <body>
+
+<!-- Skip to content link for accessibility -->
+<a class="skip-link" href="#top">Skip to content</a>
 
 <header class="top">
   <div class="shell top-inner">
@@ -42,7 +88,7 @@
         <p class="status"><span class="dot"></span>Opening soon</p>
       </div>
       <figure class="hero-shot">
-        <img src="assets/hero.jpg" alt="A fruit tart ringed with kiwi and strawberries, filled with banana and blackberries, made at Darellouz" />
+        <img src="assets/hero.jpg" alt="A fruit tart ringed with kiwi and strawberries, filled with banana and blackberries, made at Darellouz" fetchpriority="high" />
         <figcaption>Fruit tart — kiwi, strawberry, blackberry</figcaption>
       </figure>
     </div>
@@ -76,7 +122,7 @@
       <div class="gallery-head">
         <p class="kicker">From the kitchen</p>
         <h2>The morning bake, as it comes out.</h2>
-        <p class="gallery-note">Rest on a photo to read its name. Click it to see it larger.</p>
+        <p class="gallery-note">Rest a photo to read its name. Click it to see it larger.</p>
       </div>
 
       <div class="gallery-grid">
@@ -150,7 +196,7 @@
           <a class="mail" href="mailto:darellouz.patisserie@gmail.com">darellouz.patisserie@gmail.com</a>
           <p class="fine">For a whole tart, a table of sweets or anything else — email is the way to reach us. How ordering will work is being finalised, and will be posted here.</p>
           <p class="social">
-            <a href="https://www.facebook.com/people/Dar-Ellouz-P%C3%A2tisserie/61596468667393/" target="_blank" rel="noopener">Follow Dar-Ellouz Pâtisserie on Facebook <span aria-hidden="true">↗</span></a>
+            <a href="https://www.facebook.com/people/Dar-Ellouz-P%C3%A2tisserie/61596468667393/" target="_blank" rel="noopener me">Follow Dar-Ellouz Pâtisserie on Facebook <span aria-hidden="true">↗</span></a>
           </p>
         </div>
       </div>
@@ -159,10 +205,12 @@
         <iframe
           src="https://www.openstreetmap.org/export/embed.html?bbox=-83.1360%2C39.8885%2C-83.1060%2C39.9055&amp;layer=mapnik"
           title="Map of the area around Bolton Crossing in Grove City, Ohio"
-          loading="lazy"></iframe>
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          sandbox="allow-scripts allow-same-origin"></iframe>
         <figcaption>
           Grove City, Ohio — the area around Bolton Crossing ·
-          <a href="https://www.openstreetmap.org/?mlat=39.896957&amp;mlon=-83.121009#map=14/39.89696/-83.12101">See it larger</a>
+          <a href="https://www.openstreetmap.org/?mlat=39.896957&amp;mlon=-83.121009#map=14/39.89696/-83.12101" referrerpolicy="no-referrer">See it larger</a>
         </figcaption>
       </figure>
     </div>

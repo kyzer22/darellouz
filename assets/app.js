@@ -61,9 +61,12 @@
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
     );
 
-    Array.prototype.forEach.call(revealables, function (el, i) {
+    var delayIndex = 0;
+    Array.prototype.forEach.call(revealables, function (el) {
       el.classList.add('reveal');
-      el.style.transitionDelay = (i % 3) * 70 + 'ms';
+      // Staggered delays using cumulative increments instead of modulo
+      el.style.transitionDelay = delayIndex * 60 + 'ms';
+      delayIndex++;
       reveal.observe(el);
     });
   }
