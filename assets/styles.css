@@ -130,7 +130,11 @@ figcaption {
 
 /* ---------- hero ---------- */
 
-.hero { padding: clamp(34px, 5vw, 62px) 0 clamp(56px, 7vw, 92px); }
+.hero {
+  padding: clamp(34px, 5vw, 62px) 0 clamp(56px, 7vw, 92px);
+  position: relative;
+  overflow: hidden;
+}
 
 .hero-grid {
   display: grid;
@@ -437,10 +441,30 @@ body.has-lightbox { overflow: hidden; }
 
 .js-reveal .reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.75s ease, transform 0.75s ease;
+  transform: translateY(24px);
+  filter: blur(4px);
+  transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease;
 }
-.js-reveal .reveal.is-in { opacity: 1; transform: none; }
+.js-reveal .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ---------- hero particles (flour dust) ---------- */
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-grid {
+  position: relative;
+}
 
 @media (hover: none) {
   .shot figcaption { opacity: 1; transform: none; }

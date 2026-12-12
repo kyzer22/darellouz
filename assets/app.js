@@ -82,6 +82,7 @@
   box.setAttribute('aria-modal', 'true');
   box.setAttribute('aria-label', 'Photo');
   box.hidden = true;
+  box.setAttribute('aria-live', 'polite');
   box.innerHTML =
     '<button type="button" class="lightbox-btn lightbox-close">Close</button>' +
     '<button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photo">&#8592;</button>' +
@@ -165,4 +166,189 @@
     if (event.key === 'ArrowLeft') show(current - 1);
     if (event.key === 'ArrowRight') show(current + 1);
   });
+
+  /* ---- GSAP animations (only when available and reduced motion not preferred) ---- */
+
+  function initGSAP() {
+    if (reduceMotion) return;
+    if (typeof gsap === 'undefined') return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero text reveal on page load
+    var heroText = document.querySelector('.hero-text');
+    if (heroText) {
+      var kicker = heroText.querySelector('.kicker');
+      var heading = heroText.querySelector('h1');
+      var intro = heroText.querySelector('.intro');
+      var status = heroText.querySelector('.status');
+
+      var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      if (kicker) {
+        kicker.style.opacity = '0';
+        kicker.style.transform = 'translateY(12px)';
+        tl.fromTo(kicker, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, 0.2);
+      }
+      if (heading) {
+        heading.style.opacity = '0';
+        heading.style.transform = 'translateY(18px)';
+        tl.fromTo(heading, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8 }, 0.35);
+      }
+      if (intro) {
+        intro.style.opacity = '0';
+        intro.style.transform = 'translateY(16px)';
+        tl.fromTo(intro, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7 }, 0.55);
+      }
+      if (status) {
+        status.style.opacity = '0';
+        status.style.transform = 'translateY(10px)';
+        tl.fromTo(status, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 0.75);
+      }
+    }
+
+    // Hero image gentle float
+    var heroImg = document.querySelector('.hero-shot img');
+    if (heroImg) {
+      gsap.to(heroImg, {
+        y: -8,
+        duration: 2.4,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+    }
+
+    // Subtle parallax on hero image on scroll
+    if (window.innerWidth > 760) {
+      gsap.to('.hero-shot img', {
+        yPercent: -5,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    }
+  }
+
+  // Initialize GSAP after it loads
+  if (typeof gsap !== 'undefined') {
+    initGSAP();
+  } else {
+    var checkGSAP = setInterval(function () {
+      if (typeof gsap !== 'undefined') {
+        clearInterval(checkGSAP);
+        initGSAP();
+      }
+    }, 200);
+    // Give up after 10 seconds
+    setTimeout(function () { clearInterval(checkGSAP); }, 10000);
+  }
+
+  /* ---- Flour dust particles in hero ---- */
+
+  function initParticles() {
+    if (reduceMotion) return;
+    var canvas = document.getElementById('particles');
+    if (!canvas) return;
+
+    var ctx = canvas.getContext('2d');
+    var hero = document.querySelector('.hero-grid');
+    if (!hero) return;
+
+    var particles = [];
+    var PARTICLE_COUNT = 25;
+    var animFrame;
+
+    function resize() {
+      canvas.width = hero.offsetWidth;
+      canvas.height = hero.offsetHeight;
+    }
+
+    function createParticle() {
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2 + 0.5,
+        speedX: (Math.random() - 0.5) * 0.3,
+        speedY: (Math.random() - 0.5) * 0.3,
+        opacity: Math.random() * 0.3 + 0.05,
+        pulse: Math.random() * Math.PI * 2
+      };
+    }
+
+    function init() {
+      resize();
+      particles = [];
+      for (var i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push(createParticle());
+      }
+      draw();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+
+        // Gentle drift
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.pulse += 0.02;
+
+        // Wrap around edges
+        if (p.x < -5) p.x = canvas.width + 5;
+        if (p.x > canvas.width + 5) p.x = -5;
+        if (p.y < -5) p.y = canvas.height + 5;
+        if (p.y > canvas.height + 5) p.y = -5;
+
+        // Pulse opacity
+        var currentOpacity = p.opacity + Math.sin(p.pulse) * 0.1;
+        currentOpacity = Math.max(0.02, Math.min(0.35, currentOpacity));
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(178, 80, 42, ' + currentOpacity + ')';
+        ctx.fill();
+      }
+
+      animFrame = requestAnimationFrame(draw);
+    }
+
+    // Pause when hero is not visible
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          if (!animFrame) draw();
+        } else {
+          if (animFrame) {
+            cancelAnimationFrame(animFrame);
+            animFrame = null;
+          }
+        }
+      });
+    }, { threshold: 0.01 });
+
+    observer.observe(hero);
+    init();
+
+    // Resize handler
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        resize();
+        for (var i = 0; i < particles.length; i++) {
+          particles[i].x = Math.random() * canvas.width;
+          particles[i].y = Math.random() * canvas.height;
+        }
+      }, 200);
+    });
+  }
+
+  initParticles();
 })();
