@@ -248,7 +248,7 @@
     setTimeout(function () { clearInterval(checkGSAP); }, 10000);
   }
 
-  /* ---- Flour dust particles in hero ---- */
+  /* ---- Flour-dust particles orbiting the mouse ---- */
 
   function initParticles() {
     if (reduceMotion) return;
@@ -260,8 +260,27 @@
     if (!hero) return;
 
     var particles = [];
-    var PARTICLE_COUNT = 25;
+    var PARTICLE_COUNT = 30;
     var animFrame;
+
+    // Mouse position (relative to hero canvas)
+    var mouseX = -200;
+    var mouseY = -200;
+    var mouseActive = false;
+    var lastMouseMove = Date.now();
+
+    // Track mouse over hero
+    hero.addEventListener('mousemove', function (e) {
+      var rect = hero.getBoundingClientRect();
+      mouseX = e.clientX - rect.left;
+      mouseY = e.clientY - rect.top;
+      mouseActive = true;
+      lastMouseMove = Date.now();
+    });
+
+    hero.addEventListener('mouseleave', function () {
+      mouseActive = false;
+    });
 
     function resize() {
       canvas.width = hero.offsetWidth;
@@ -269,14 +288,26 @@
     }
 
     function createParticle() {
+      var angle = Math.random() * Math.PI * 2;
+      var dist = Math.random() * 60 + 20; // start in a ring around where mouse will be
       return {
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        size: Math.random() * 2 + 0.5,
-        speedX: (Math.random() - 0.5) * 0.3,
-        speedY: (Math.random() - 0.5) * 0.3,
+        x: mouseX,
+        y: mouseY,
+        baseX: mouseX,
+        baseY: mouseY,
+        angle: angle,
+        dist: dist,
+        size: Math.random() * 2 + 0.8,
+        orbitSpeed: (Math.random() - 0.5) * 0.008,
+        driftX: (Math.random() - 0.5) * 0.3,
+        driftY: (Math.random() - 0.5) * 0.3,
         opacity: Math.random() * 0.3 + 0.05,
-        pulse: Math.random() * Math.PI * 2
+        pulse: Math.random() * Math.PI * 2,
+        pulseSpeed: Math.random() * 0.03 + 0.01,
+        // How quickly the particle follows the mouse (0-1)
+        ease: Math.random() * 0.04 + 0.01,
+        // How far particles spread from the cursor
+        spread: Math.random() * 80 + 30
       };
     }
 
@@ -292,26 +323,45 @@
     function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+      var now = Date.now();
+      var timeSinceMove = now - lastMouseMove;
+
+      // Fade out particles 1.5s after mouse leaves
+      var mouseOpacity = 1;
+      if (!mouseActive && timeSinceMove > 1500) {
+        mouseOpacity = Math.max(0, 1 - (timeSinceMove - 1500) / 2000);
+      }
+
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
 
-        // Gentle drift
-        p.x += p.speedX;
-        p.y += p.speedY;
-        p.pulse += 0.02;
+        // Slowly orbit the mouse
+        p.angle += p.orbitSpeed;
 
-        // Wrap around edges
-        if (p.x < -5) p.x = canvas.width + 5;
-        if (p.x > canvas.width + 5) p.x = -5;
-        if (p.y < -5) p.y = canvas.height + 5;
-        if (p.y > canvas.height + 5) p.y = -5;
+        // Target position in orbit around mouse
+        var targetX = mouseX + Math.cos(p.angle) * p.spread;
+        var targetY = mouseY + Math.sin(p.angle) * p.spread;
 
-        // Pulse opacity
+        // Gentle drift from target (creates organic feel)
+        p.baseX += p.driftX;
+        p.baseY += p.driftY;
+
+        // When far from target, drift back toward it
+        var dxTarget = targetX - p.baseX;
+        var dyTarget = targetY - p.baseY;
+        p.baseX += dxTarget * p.ease;
+        p.baseY += dyTarget * p.ease;
+
+        // Pulse
+        p.pulse += p.pulseSpeed;
+
+        // Current opacity (with pulsing + mouse fade)
         var currentOpacity = p.opacity + Math.sin(p.pulse) * 0.1;
-        currentOpacity = Math.max(0.02, Math.min(0.35, currentOpacity));
+        currentOpacity = Math.max(0.02, Math.min(0.35, currentOpacity)) * mouseOpacity;
 
+        // Draw
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.arc(p.baseX, p.baseY, p.size, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(178, 80, 42, ' + currentOpacity + ')';
         ctx.fill();
       }
@@ -342,10 +392,6 @@
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(function () {
         resize();
-        for (var i = 0; i < particles.length; i++) {
-          particles[i].x = Math.random() * canvas.width;
-          particles[i].y = Math.random() * canvas.height;
-        }
       }, 200);
     });
   }
