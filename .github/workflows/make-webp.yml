@@ -1,0 +1,44 @@
+name: Make lighter WebP photos (one-time)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/make-webp.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  webp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build WebP files
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image
+          import os
+          files = ['assets/hero.jpg', 'assets/fruit-tart.jpg'] + ['assets/gallery/%s.jpg' % n for n in ['millefeuille', 'tcherek', 'millefeuille-lemon', 'baklava', 'counter', 'millefeuille-box', 'bake', 'sweets']]
+          for f in files:
+              base = f[:-4]
+              im = Image.open(f).convert('RGB')
+              full = 1402 if 'gallery' in f else 1086
+              for dst, w in ((base + '.webp', full), (base + '-700.webp', 700)):
+                  out = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+                  out.save(dst, 'WEBP', quality=78, method=6)
+                  print(dst, os.path.getsize(dst))
+          PY
+      - name: Commit WebP files
+        run: |
+          set -euo pipefail
+          git config user.name "Darellouz Photos"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/*.webp assets/gallery/*.webp
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Add lighter WebP copies of the photos"
+          git pull --rebase origin main
+          git push
