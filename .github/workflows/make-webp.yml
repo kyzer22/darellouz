@@ -15,13 +15,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build WebP files
+      - name: Build WebP files and update the page
         run: |
           set -euo pipefail
           python3 -m pip install --quiet pillow
           python3 - <<'PY'
           from PIL import Image
           import os
+
           files = ['assets/hero.jpg', 'assets/fruit-tart.jpg'] + ['assets/gallery/%s.jpg' % n for n in ['millefeuille', 'tcherek', 'millefeuille-lemon', 'baklava', 'counter', 'millefeuille-box', 'bake', 'sweets']]
           for f in files:
               base = f[:-4]
@@ -30,15 +31,44 @@ jobs:
               for dst, w in ((base + '.webp', full), (base + '-700.webp', 700)):
                   out = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
                   out.save(dst, 'WEBP', quality=78, method=6)
-                  print(dst, os.path.getsize(dst))
+
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+          if '.jpg' in s.split('</style>')[1].split('<script>')[0]:
+              def rep(old, new):
+                  global s
+                  assert s.count(old) == 1, old[:80]
+                  s = s.replace(old, new)
+
+              rep('<img loading="lazy" src="assets/gallery/sweets.jpg" alt="A two-tier stand of Darellouz sweets">',
+                  '<img loading="lazy" width="1402" height="1122" src="assets/gallery/sweets-700.webp" srcset="assets/gallery/sweets-700.webp 700w, assets/gallery/sweets.webp 1402w" sizes="(max-width:740px) 88vw, 43vw" alt="A two-tier stand of Darellouz sweets">')
+              rep('<img src="assets/hero.jpg" alt="Fresh kiwi, berry and banana fruit tart" fetchpriority="high">',
+                  '<img src="assets/hero.webp" width="1000" height="1250" alt="Fresh kiwi, berry and banana fruit tart" fetchpriority="high">')
+              sizes = '(max-width:740px) 88vw, (max-width:900px) 46vw, 30vw'
+              rep('<img loading="lazy" src="assets/fruit-tart.jpg" ',
+                  '<img loading="lazy" width="1086" height="1448" src="assets/fruit-tart-700.webp" srcset="assets/fruit-tart-700.webp 700w, assets/fruit-tart.webp 1086w" sizes="' + sizes + '" ')
+              for n in ['millefeuille', 'tcherek', 'millefeuille-lemon', 'baklava', 'counter', 'millefeuille-box', 'bake', 'sweets']:
+                  rep('<img loading="lazy" src="assets/gallery/%s.jpg" ' % n,
+                      '<img loading="lazy" width="1402" height="1122" src="assets/gallery/%s-700.webp" srcset="assets/gallery/%s-700.webp 700w, assets/gallery/%s.webp 1402w" sizes="' % (n, n, n) + sizes + '" ')
+              rep("q('dialog img').replaceWith(c.firstElementChild.cloneNode());d.showModal()",
+                  "const im=c.firstElementChild.cloneNode();im.sizes='(min-width:700px) 640px, 88vw';im.removeAttribute('loading');q('dialog img').replaceWith(im);d.showModal()")
+              rep("const slides=[q('.photo img').cloneNode(),...[2,1,6,7,8,0,3,4,5].map(i=>cards[i].firstElementChild)];",
+                  "const order=[2,1,6,7,8,0,3,4,5], slides=[q('.photo img'),...order.map(i=>cards[i].firstElementChild)], names=['Fruit tart',...order.map(i=>cards[i].children[1].textContent)];")
+              rep("q('.photo img').replaceWith(slides[i].cloneNode());q('.controls span').textContent=i?slides[i].nextElementSibling.textContent:'Fruit tart'",
+                  "const im=slides[i].cloneNode();im.sizes='(max-width:740px) 92vw, 50vw';im.removeAttribute('loading');q('.photo img').replaceWith(im);q('.controls span').textContent=names[i]")
+              open(p, 'w', encoding='utf-8').write(s)
+              print('index.html updated')
+          else:
+              print('index.html already updated')
           PY
-      - name: Commit WebP files
+      - name: Commit WebP files and page update
         run: |
           set -euo pipefail
           git config user.name "Darellouz Photos"
           git config user.email "actions@users.noreply.github.com"
-          git add assets/*.webp assets/gallery/*.webp
+          git rm -q .github/workflows/add-photos.yml .github/workflows/make-webp.yml || true
+          git add assets/*.webp assets/gallery/*.webp index.html
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "Add lighter WebP copies of the photos"
+          git commit -m "Use lighter WebP photos on the page and remove the photo jobs"
           git pull --rebase origin main
           git push
